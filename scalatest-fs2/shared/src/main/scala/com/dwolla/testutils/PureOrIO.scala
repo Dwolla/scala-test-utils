@@ -10,11 +10,11 @@ sealed trait PureOrIO[T[_]] {
 
 object PureOrIO {
 
-  implicit val pure = new PureOrIO[Pure] {
+  implicit val pure: PureOrIO[Pure] = new PureOrIO[Pure] {
     override def ioStream(s: Stream[Pure, Assertion]): Stream[IO, Assertion] = s.covary[IO]
   }
 
-  implicit val io = new PureOrIO[IO] {
+  implicit val io: PureOrIO[IO] = new PureOrIO[IO] {
     override def ioStream(s: Stream[IO, Assertion]): Stream[IO, Assertion] = s
   }
 

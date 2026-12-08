@@ -9,7 +9,7 @@ import org.specs2.specification.{After, Scope}
 import concurrent.duration._
 
 class AkkaTestKitSpecs2SupportSpec extends Specification {
-  implicit val ee = ExecutionEnv.fromGlobalExecutionContext
+  implicit val ee: ExecutionEnv = ExecutionEnv.fromGlobalExecutionContext
 
   trait ShutdownActorSystemAfterTest extends After {
     val testClass: AkkaTestKitSpecs2Support
@@ -58,7 +58,7 @@ class AkkaTestKitSpecs2SupportWithoutImplicitExecutionEnvSpec extends Specificat
     }
 
     "run with an implicit ExecutionEnv in scope" in new Scope {
-      implicit val ee = ExecutionEnv.fromGlobalExecutionContext
+      implicit val ee: ExecutionEnv = ExecutionEnv.fromGlobalExecutionContext
 
       val testClass = new AkkaTestKitSpecs2Support()
 
